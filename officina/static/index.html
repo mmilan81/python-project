@@ -344,7 +344,8 @@ function mostraSpiegazione(e) {
 
 function connetti() {
 
-  ws = new WebSocket(`ws://${location.host}/ws`);
+  const protocollo = window.location.protocol === "https:" ? "wss:" : "ws:";
+  const ws = new WebSocket(`${protocollo}//${window.location.host}/ws`);
 
   ws.onmessage = (ev) => {
 

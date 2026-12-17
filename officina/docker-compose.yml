@@ -1,0 +1,11 @@
+services:
+  officina:
+    build: .
+    container_name: officina-app
+    ports:
+      - "8000:8000"
+    volumes:
+      # Collega la tua cartella locale al container: ogni modifica si aggiorna subito
+      - .:/app
+    # Dentro Linux (Docker) il --reload funziona perfettamente senza i blocchi di Windows
+    command: uvicorn server:app --host 0.0.0.0 --port 8000
